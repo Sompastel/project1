@@ -1,18 +1,11 @@
-import { initializeApp } from "firebase/app";
-import { getAuth } from "firebase/auth";
-import { getFirestore } from "firebase/firestore";
+function login() {
+    const user = document.getElementById("username").value;
+    const pass = document.getElementById("password").value;
 
-const firebaseConfig = {
-  apiKey: "YOUR_API_KEY",
-  authDomain: "YOUR_AUTH_DOMAIN",
-  projectId: "YOUR_PROJECT_ID",
-  storageBucket: "YOUR_STORAGE_BUCKET",
-  messagingSenderId: "YOUR_MESSAGING_SENDER_ID",
-  appId: "YOUR_APP_ID"
-};
-
-const app = initializeApp(firebaseConfig);
-
-// ⭐ ต้องมี 2 บรรทัดนี้
-export const auth = getAuth(app);
-export const db = getFirestore(app);
+    if (user === "admin" && pass === "1234") {
+        window.location.href = "index.html";
+    } else {
+        document.getElementById("error").innerText =
+            "ชื่อผู้ใช้หรือรหัสผ่านไม่ถูกต้อง";
+    }
+}
